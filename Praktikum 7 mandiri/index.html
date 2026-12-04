@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penilaian Mahasiswa</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #222222;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      border-bottom: 1px solid #dddddd;
+    }
+
+    .bar {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .bar .nama-situs {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #222222;
+      text-decoration: none;
+    }
+
+    nav a {
+      margin-left: 20px;
+      color: #444444;
+      text-decoration: none;
+    }
+
+    nav a:hover { text-decoration: underline; }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.25;
+    }
+
+    .kolom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.2rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      margin-bottom: 18px;
+      padding: 9px 10px;
+      border: 1px solid #999999;
+      border-radius: 3px;
+      background: #ffffff;
+      color: #222222;
+      font: inherit;
+    }
+
+    input:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 1px;
+    }
+
+    button {
+      padding: 9px 20px;
+      border: 1px solid #1d4ed8;
+      border-radius: 3px;
+      background: #1d4ed8;
+      color: #ffffff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover { background: #1e40af; }
+
+    #hasil {
+      min-height: 3rem;
+      margin: 0;
+      padding-left: 14px;
+      border-left: 4px solid #cccccc;
+      font-size: 1.1rem;
+    }
+
+    #hasil.lulus { border-left-color: #15803d; color: #15803d; }
+    #hasil.tidak-lulus,
+    #hasil.error { border-left-color: #b91c1c; color: #b91c1c; }
+
+    footer {
+      border-top: 1px solid #dddddd;
+      padding: 20px;
+      text-align: center;
+      color: #215097;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 700px) {
+      .kolom { grid-template-columns: 1fr; gap: 32px; }
+      h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="nama-situs" href="#">Portal Nilai</a>
+      <nav>
+        <a href="#">Beranda</a>
+        <a href="#">Penilaian</a>
+        <a href="#">Tentang</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Penilaian Mahasiswa</h1>
+    
+
+    <div class="kolom">
+      <section>
+        <h2>Data mahasiswa</h2>
+
+        <label for="nama">Nama</label>
+        <input id="nama" type="text" placeholder="Nama mahasiswa" autocomplete="off">
+
+        <label for="nilai">Nilai (0–100)</label>
+        <input id="nilai" type="number" placeholder="Contoh: 85">
+
+        <button id="btnProses" type="button">Proses Nilai</button>
+      </section>
+
+      <section>
+        <h2>Hasil</h2>
+        <p id="hasil" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>STT Terpadu Nurul Fikri</footer>
+
+  <script>
+    const inputNama = document.getElementById("nama");
+    const inputNilai = document.getElementById("nilai");
+    const btnProses = document.getElementById("btnProses");
+    const hasil = document.getElementById("hasil");
+
+
+    function hitungStatus(skor) {
+      return skor >= 60 ? "Lulus" : "Tidak Lulus";
+    }
+
+
+    function tampilkan(pesan, kelas) {
+      hasil.textContent = pesan;
+      hasil.className = kelas;
+    }
+
+    function prosesNilai() {
+      const nama = inputNama.value.trim();
+      const teksNilai = inputNilai.value.trim();
+
+    
+      if (nama === "") {
+        tampilkan("Nama wajib diisi.", "error");
+        inputNama.focus();
+        return;
+      }
+
+
+      if (teksNilai === "") {
+        tampilkan("Nilai wajib diisi.", "error");
+        inputNilai.focus();
+        return;
+      }
+
+      const nilai = Number(teksNilai);
+
+
+      if (Number.isNaN(nilai) || nilai < 0 || nilai > 100) {
+        tampilkan("Nilai harus 0–100.", "error");
+        inputNilai.focus();
+        return;
+      }
+
+      const status = hitungStatus(nilai);
+      const kelas = status === "Lulus" ? "lulus" : "tidak-lulus";
+      tampilkan(nama + "" + " " + status, kelas);
+    }
+
+    btnProses.addEventListener("click", prosesNilai);
+  </script>
+</body>
+</html>
